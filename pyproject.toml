@@ -1,0 +1,22 @@
+[project]
+name = "coresa_deps"
+authors = [
+    { name = "CORESA", email = "1diego1rq@gmail.com" }
+]
+description = "Dependency shim for the CORESA CRM bench. Declares extra Python packages that other installed apps need but do not pin themselves. Currently: audioop-lts, which restores the stdlib `audioop` module removed in Python 3.13 (PEP 594) so that pydub (used by clefincode_chat for WhatsApp voice notes) can import."
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # Python 3.13 removed the stdlib `audioop` module (PEP 594). pydub imports it
+    # at module load, which breaks clefincode_chat's webhook. audioop-lts is the
+    # drop-in replacement. Only needed on 3.13+.
+    "audioop-lts; python_version >= '3.13'",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"

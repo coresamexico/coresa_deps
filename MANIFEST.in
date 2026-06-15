@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include coresa_deps *.css
+recursive-include coresa_deps *.csv
+recursive-include coresa_deps *.html
+recursive-include coresa_deps *.ico
+recursive-include coresa_deps *.js
+recursive-include coresa_deps *.json
+recursive-include coresa_deps *.md
+recursive-include coresa_deps *.png
+recursive-include coresa_deps *.py
+recursive-include coresa_deps *.svg
+recursive-include coresa_deps *.txt
+recursive-exclude coresa_deps *.pyc

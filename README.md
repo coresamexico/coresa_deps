@@ -33,6 +33,12 @@ for every app in that bench — including `clefincode_chat`.
 4. Verify: the WhatsApp webhook now responds instead of returning the `pyaudioop` error:
    `GET https://coresa-crm.frappe.cloud/api/method/clefincode_chat.webhook.handle`
 
+## Reconstruir la barra global (solo Dirección)
+
+`POST /api/method/coresa_deps.busqueda.reconstruir` encola la reconstrucción del índice de la barra
+(`frappe.utils.global_search.rebuild_for_doctype`) para Lead, Contact y Customer. Solo Sales Master Manager
+y System Manager; cualquier otro recibe PermissionError. Pruebas: `python3 -m unittest tests/test_busqueda.py`.
+
 ## License
 
 MIT
